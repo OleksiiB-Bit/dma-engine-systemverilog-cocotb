@@ -53,6 +53,10 @@ always_ff @(posedge clk or negedge rst_n) begin
 		len_reg <= '0;
 		start_reg <= '0;
 		done_flag <= '0;
+		src_ptr <= '0;
+		dst_ptr <= '0;
+		bytes_left <= '0;
+		temp_buf <= '0;
 	end else begin
 		state <= next_state;
 		if (psel && penable && pwrite && (state==ST_IDLE)) begin
